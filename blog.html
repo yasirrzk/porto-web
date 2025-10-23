@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title>Blog - UI Interactions</title>
+  </head>
+  <body>
+    <div class="overlay" id="overlay"></div>
+
+    <div class="container">
+      <nav>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        
+        <ul class="nav-links" id="navMenu">
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="works.html">Works</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main>
+      <header class="page-header">
+        <div class="container">
+          <h1>Blog</h1>
+        </div>
+      </header>
+
+      <section class="blog-list">
+        <div class="container-2">
+          <article class="blog-post">
+            <h2>UI Interactions of the week</h2>
+            <div class="post-metadata">
+              <time class="post-date" datetime="2019-02-12">12 Feb 2019</time>
+              <span class="post-separator">|</span>
+              <span class="post-tags">Express, Handlebars</span>
+            </div>
+            <p>
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit.
+              Exercitation veniam consequat sunt nostrud amet.
+            </p>
+          </article>
+
+          <article class="blog-post">
+            <h2>UI Interactions of the week</h2>
+            <div class="post-metadata">
+              <time class="post-date" datetime="2019-02-12">12 Feb 2019</time>
+              <span class="post-separator">|</span>
+              <span class="post-tags">Express, Handlebars</span>
+            </div>
+            <p>
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit.
+              Exercitation veniam consequat sunt nostrud amet.
+            </p>
+          </article>
+
+          <article class="blog-post">
+            <h2>UI Interactions of the week</h2>
+            <div class="post-metadata">
+              <time class="post-date" datetime="2019-02-12">12 Feb 2019</time>
+              <span class="post-separator">|</span>
+              <span class="post-tags">Express, Handlebars</span>
+            </div>
+            <p>
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit.
+              Exercitation veniam consequat sunt nostrud amet.
+            </p>
+          </article>
+
+          <article class="blog-post">
+            <h2>UI Interactions of the week</h2>
+            <div class="post-metadata">
+              <time class="post-date" datetime="2019-02-12">12 Feb 2019</time>
+              <span class="post-separator">|</span>
+              <span class="post-tags">Express, Handlebars</span>
+            </div>
+            <p>
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit.
+              Exercitation veniam consequat sunt nostrud amet.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="social-links">
+        <img src="./assets/images/fb.png" alt="facebook" />
+        <img src="./assets/images/insta.png" alt="instagram" />
+        <img src="./assets/images/Vector.png" alt="twitter" />
+        <img src="./assets/images/Linkedin.png" alt="Linkedin" />
+      </div>
+      <p class="copyright">Copyright ©2020 All rights reserved</p>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      const overlay = document.getElementById('overlay');
+      const navLinks = navMenu.querySelectorAll('a');
+
+      hamburger.addEventListener('click', function() {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+        overlay.classList.toggle('active');
+        document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+      });
+
+      overlay.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          navMenu.classList.remove('active');
+          overlay.classList.remove('active');
+          document.body.style.overflow = '';
+        });
+      });
+    </script>
+  </body>
+</html>

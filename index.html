@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Portofolio Project</title>
+  </head>
+  <body>
+    <div class="overlay" id="overlay"></div>
+
+    <div class="container">
+      <nav>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <ul class="nav-links" id="navMenu">
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="works.html">Works</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Hi, I am John,<br />Creative Technologist</h1>
+            <p>
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit.
+              Exercitation veniam consequat sunt nostrud amet.
+            </p>
+            <div class="hero-button">
+              <a href="#">Download Resume</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <div class="profile-img">
+              <img src="./assets/images/mukaorang.png" alt="John Profile" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="recent-posts">
+      <div class="container">
+        <div class="recent-posts-header">
+          <h2>Recent posts</h2>
+          <a href="#" class="view-all">View all</a>
+        </div>
+        <div class="posts-grid">
+          <div class="post-card">
+            <h3>Making a design system from scratch</h3>
+            <p class="post-meta">12 Feb 2020 | Design, Pattern</p>
+            <p>
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit.
+              Exercitation veniam consequat sunt nostrud amet.
+            </p>
+          </div>
+          <div class="post-card">
+            <h3>Creating pixel perfect icons in Figma</h3>
+            <p class="post-meta">12 Feb 2020 | Figma, Icon Design</p>
+            <p>
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit.
+              Exercitation veniam consequat sunt nostrud amet.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-works">
+      <div class="container">
+        <h2>Featured works</h2>
+
+        <div class="work-item">
+          <div class="work-image">
+            <img src="assets/images/image1.png" alt="Dashboard Design" />
+          </div>
+          <div class="work-content">
+            <h3>Designing Dashboards</h3>
+            <div class="work-meta">
+              <span class="year-badge">2020</span>
+              <span class="category">Dashboard</span>
+            </div>
+            <p>
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit.
+              Exercitation veniam consequat sunt nostrud amet.
+            </p>
+          </div>
+        </div>
+
+        <div class="work-item">
+          <div class="work-image">
+            <img src="assets/images/image2.png" alt="Vibrant Portraits" />
+          </div>
+          <div class="work-content">
+            <h3>Vibrant Portraits of 2020</h3>
+            <div class="work-meta">
+              <span class="year-badge">2018</span>
+              <span class="category">Illustration</span>
+            </div>
+            <p>
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit.
+              Exercitation veniam consequat sunt nostrud amet.
+            </p>
+          </div>
+        </div>
+
+        <div class="work-item">
+          <div class="work-image">
+            <img src="assets/images/image3.png" alt="Typography" />
+          </div>
+          <div class="work-content">
+            <h3>36 Days of Malayalam type</h3>
+            <div class="work-meta">
+              <span class="year-badge">2018</span>
+              <span class="category">Typography</span>
+            </div>
+            <p>
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit.
+              Exercitation veniam consequat sunt nostrud amet.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="social-links">
+        <img src="./assets/images/fb.png" alt="facebook" />
+        <img src="./assets/images/insta.png" alt="instagram" />
+        <img src="./assets/images/Vector.png" alt="twitter" />
+        <img src="./assets/images/Linkedin.png" alt="Linkedin" />
+      </div>
+      <p class="copyright">Copyright ©2020 All rights reserved</p>
+    </footer>
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navMenu = document.getElementById("navMenu");
+      const overlay = document.getElementById("overlay");
+      const navLinks = navMenu.querySelectorAll("a");
+
+      hamburger.addEventListener("click", function () {
+        hamburger.classList.toggle("active");
+        navMenu.classList.toggle("active");
+        overlay.classList.toggle("active");
+        document.body.style.overflow = navMenu.classList.contains("active")
+          ? "hidden"
+          : "";
+      });
+
+      overlay.addEventListener("click", function () {
+        hamburger.classList.remove("active");
+        navMenu.classList.remove("active");
+        overlay.classList.remove("active");
+        document.body.style.overflow = "";
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", function () {
+          hamburger.classList.remove("active");
+          navMenu.classList.remove("active");
+          overlay.classList.remove("active");
+          document.body.style.overflow = "";
+        });
+      });
+    </script>
+  </body>
+</html>
